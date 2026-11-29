@@ -1,7 +1,8 @@
-# Demo: from a teacher's request to an approved, structured rubric
+# Demo: reading and checking a rubric before grading
 
-**Workflow:** teacher request → authorized retrieval with citations → table-aware structured
-extraction → validation → document outputs → teacher approval gate before any grading.
+This demo shows one improvement prompted by a real gap in localEd. It finds a rubric in an
+allowed folder, reads its table without losing the relationship between marks and descriptors,
+checks the result, and asks a teacher to approve the exact output before grading could use it.
 
 ```bash
 python3 -m rubric_pipeline demo                        # whole workflow, about 1 second
