@@ -1,6 +1,6 @@
-# Backlog (after the first application)
+# Next work
 
-None of these are needed before applying. Ordered by value for the Document AI direction.
+These are the checks and improvements that would make localEd more dependable at school.
 
 | # | Item | Done when | Size |
 |---|---|---|---|

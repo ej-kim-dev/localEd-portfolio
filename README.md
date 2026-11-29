@@ -1,64 +1,49 @@
-# localEd: portfolio
+# localEd: School’s Local AI Assistant
 
-**localEd** is a self-hosted AI assistant I built for teachers at an IB school in Korea. A
-teacher sends a request in Google Chat. A Mac Studio inside the school then finds and reads
-school documents, transcribes oral-assessment recordings, drafts rubric-based feedback, and
-writes the results back to Google Drive. Every model runs on that machine. The source code is
-private because it runs on student data; this repository holds the public-safe case study,
-the evidence, and a runnable demo of the next document-processing step.
+In Korean schools, paperwork takes up a substantial sum of teachers’ time. AI can help with the search, forms, and drafts that fill a teacher’s day. School files also contain sensitive student information, so an assistant needs clear limits on what it can access and where the information goes.
 
-| | |
+I built localEd for a private school in Suwon. It runs on a Mac Studio and works through Google Chat, which teachers already use. It can search roughly 11,000 school files, make worksheets, draft assessment plans and student-record comments, and transcribe oral exams. The file index stays on the school’s machine.
+
+Teachers already have enough apps and websites to manage. localEd uses a familiar conversation instead of asking them to learn another page: Pub/Sub carries Chat requests to the local service, and the answers or files return through Google Workspace.
+
+| Explore | |
 |---|---|
-| **Case study (2 pages)** | [case-study/case-study.md](case-study/case-study.md) · [PDF](case-study/case-study.pdf) |
-| **Architecture** | [docs/architecture.svg](docs/architecture.svg) |
-| **Evidence: what is measured and what is not** | [docs/evidence.md](docs/evidence.md) |
-| **Runnable demo: rubric extraction with sources, validation and teacher approval** | [demo/](demo/README.md) |
-| **Video script (2–3 min)** | [docs/demo-video-script.md](docs/demo-video-script.md) |
-| **Backlog** | [docs/backlog.md](docs/backlog.md) |
+| **Case study** | [Read the case study](case-study/case-study.md) · [PDF](case-study/case-study.pdf) |
+| **Architecture** | [See the system](docs/architecture.svg) |
+| **Evidence and limits** | [See what was measured](docs/evidence.md) |
+| **Runnable demo** | [Try the rubric workflow](demo/README.md) |
+| **Video script** | [See the walkthrough](docs/demo-video-script.md) |
+| **Next work** | [See the backlog](docs/backlog.md) |
 
-![Architecture](docs/architecture.svg)
+![localEd architecture](docs/architecture.svg)
 
-## What it does today (private repository)
+## How the private system works
 
-- **Document knowledge base:** reads the school's files (Google Docs/Sheets/Slides, PDF with OCR
-  fallback, DOCX/PPTX/XLSX/HWPX, legacy HWP/DOC/XLS/PPT, images, recordings), indexes them
-  locally and answers teachers' questions with numbered source references. Citation IDs are
-  checked; source support still needs review.
-- **Agent with tools:** a local LLM (Qwen via Ollama) chooses among tools: search, read,
-  transcribe, grade, check jobs, save as Google Doc. Safety rules live in code, not in the prompt.
-- **Oral assessments:** Whisper (MLX) transcription with word timestamps, teacher-Q&A detection,
-  speaker diarization, and rubric-based, quote-verified feedback, always labelled
-  *AI-suggested, pending teacher review*. The configured rubric is a placeholder for a
-  different assessment; validated grading and the production teacher-approval gate are incomplete.
-- **Operations:** runs as a background service; Pub/Sub pull (no inbound ports); allow-listed
-  Drive folders; logs without student content; anonymized run log; an evaluation module (WER/CER,
-  speaker attribution); 225 automated tests.
+localEd is a retrieval-augmented generation (RAG) system built around the school’s files. It reads documents, slides, scans, Hancom forms, and recordings, then indexes the extracted text locally. When a teacher asks a question, it finds relevant passages and gives them to the local language model before it answers. The response includes numbered sources that a teacher can check.
 
-## Measured so far (details and limits in [docs/evidence.md](docs/evidence.md))
+The assistant can also choose tools to read a file, transcribe audio, draft feedback, or create a document. Speech transcription uses Whisper on the Mac Studio. The oral-assessment workflow can produce a speaker-labelled transcript and a draft against a rubric, but speaker attribution and grading have not been validated against teacher-checked references. Any marks are labelled **AI-suggested, pending teacher review**. The current rubric is a placeholder for a different assessment, so grading was stopped when that mismatch was found.
 
-- **Pilot on 5 English oral assessments (24 min 15 s of audio, Apple M4 Max):** 5 of 5 pipeline
-  runs completed in 180.61 s, Drive download to rendered transcript. Speech recognition took
-  39.75 s (Whisper large-v3-turbo) against 78.23 s (full large-v3).
-- **Failures found:** mixed speaker labels, one missed Q&A boundary, and a placeholder rubric for
-  the wrong assessment, which led to the demo below.
-- **Not yet measured:** accuracy against human-checked transcripts, grading agreement with teachers,
-  Korean recordings, and teacher time saved. No accuracy figure is claimed until those exist.
+The service checks the school domain and allowed Drive folders. Pub/Sub pulls Chat messages into the school machine without an inbound port. Logs keep counts and timings rather than student content. These limits are enforced in code. The private source repository and school data are not included here.
 
-## Run the demo (2 minutes, Python 3.10+ (`python3`), no installs)
+## What the pilot showed
+
+Five English practice oral assessments, totalling 24 minutes 15 seconds of audio, ran through the local pipeline in 180.61 seconds on an M4 Max. All five runs completed. The same pilot exposed mixed speaker labels, one missed question-and-answer boundary, and the wrong placeholder rubric. It did **not** measure transcription accuracy against a corrected transcript, agreement with teachers’ grades, Korean recordings, or teacher time saved. [The evidence notes](docs/evidence.md) give the scope and numbers.
+
+The rubric issue led to the [public demo](demo/README.md). The current Word reader is useful for search but separates table cells that a grading rubric needs to keep together. The demo reads a synthetic DOCX table with cell-level sources, checks its structure, and requires teacher approval of the exact JSON before grading can proceed. This approval gate works in the demo; connecting it to the private system is still planned.
+
+## Run the public demo
+
+From the `demo/` folder, with Python 3.10+ and no extra packages:
 
 ```bash
-cd demo
 python3 -m rubric_pipeline demo
 python3 -m unittest discover -s tests -v
 ```
 
-It uses synthetic files only, written for this repository. No student, staff or school data
-appears anywhere in this repository.
+The demo contains synthetic material only. No school, staff, or student files are published here.
 
 ## My role
 
-I teach Computer Science and English. I designed localEd, set its privacy and
-safety rules, decided what to measure, and deployed it. The code was written with AI coding
-agents (Claude Code, Codex) that I directed, reviewed and tested.
+I chose the school tasks localEd should handle, designed the Google Chat workflow and local RAG setup, set the access and privacy boundaries, and checked the system against real school work. I reviewed the results, found gaps such as the flattened rubric and mixed speakers, directed changes, tested them, and deployed the service on the school’s Mac Studio. AI coding assistants, including Claude Code and Codex, helped write and revise code under my direction. The decisions about what to build, what to test, and whether an output was useful were mine.
 
-*Eun Johng Kim · [github.com/ej-kim-dev](https://github.com/ej-kim-dev)*
+*Eun Johng Kim · [GitHub](https://github.com/ej-kim-dev)*
