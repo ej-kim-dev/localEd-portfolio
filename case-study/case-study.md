@@ -1,6 +1,6 @@
 ---
 title: "localEd: a school AI assistant that works where teachers already work"
-author: "Eun Johng Kim · Case study · November 2026"
+author: "Eun Johng Kim · Case study · November 2026, updated December 2026"
 ---
 
 [Portfolio repository and runnable demo](https://github.com/ej-kim-dev/localEd-portfolio)
@@ -22,7 +22,7 @@ A teacher sends a request in Chat. Pub/Sub carries it to the local service witho
 - **School files:** localEd reads Google Docs, Sheets, and Slides; PDFs and scans; DOCX, PPTX, XLSX, and HWPX; older office formats; images; and recordings. It combines keyword and vector search, with numbered source references.
 - **Local models:** Whisper (MLX) handles speech, Qwen through Ollama handles writing and tool calls, bge-m3 supports search, and sherpa-onnx helps separate speakers. The models run on the school machine. Google Workspace carries requests and results.
 - **Checks in code:** Drive folders are allow-listed; logs exclude student content; temporary recordings are deleted after decoding. Citation IDs are checked and unmatched quotes are flagged. Draft marks stay labelled *AI-suggested, pending teacher review*. A teacher still has to check whether a source really supports an answer.
-- **What remains incomplete:** speaker labels have not been validated against a human reference, and the configured rubric was a placeholder for a different assessment. The production teacher-approval gate for rubrics has not yet been integrated.
+- **What remains incomplete:** speaker labels have not been validated against a human reference, and in the November pilot the configured rubric belonged to a different assessment. The production teacher-approval gate for rubrics has not yet been integrated.
 
 ## What the oral-assessment pilot showed
 
@@ -36,6 +36,12 @@ The completed runs exposed problems that matter more than a fast demo:
 - In two places Whisper gave different versions of a learner’s grammar. The recording needs to be heard before that wording is used for assessment.
 
 There is no accuracy figure here for real oral-exam transcription, speaker attribution, agreement with teacher grades, Korean recordings, or teacher time saved. [The evidence notes](https://github.com/ej-kim-dev/localEd-portfolio/blob/main/docs/evidence.md) state exactly what was and was not measured. The private test suite had 225 passing tests on Linux; the Mac-only speech and OCR parts were outside that run.
+
+## After the pilot
+
+In December 2026, localEd transcribed about 120 recordings from the school’s practice oral assessments and produced draft grades. Teachers used the drafts as a starting point and decided every final grade. How closely the drafts matched the final grades was not measured.
+
+I also tested how localEd reads handwriting, using 20 pages from nine graduated students who gave consent. The OCR it started with got 30.7% of characters wrong. A vision model running on the school’s Mac got 6.1% wrong, so localEd now uses it for scans and images. Only the vision model was told to skip crossed-out words, so this compares two workflows rather than pure recognition.
 
 ## Why the demo focuses on a document
 
