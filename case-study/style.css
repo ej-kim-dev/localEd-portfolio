@@ -7,3 +7,7 @@ p { margin: 3pt 0; } ul, ol { margin: 3pt 0 3pt 15pt; padding: 0; } li { margin:
 figure { margin: 4pt 0; } figcaption { display: none; } img { width: 100%; }
 code { font-size: 8.6pt; background: #f3f3f5; padding: 0 2pt; }
 img[alt="localEd architecture"] { display: none; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt 0; font-size: 8.6pt; break-inside: avoid; }
+th, td { border: 1px solid #d4d6e0; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+th { background: #eef1f8; }
+h3 { font-size: 10pt; margin: 7pt 0 2pt 0; color: #1d1d1f; }

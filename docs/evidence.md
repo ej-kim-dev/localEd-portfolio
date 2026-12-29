@@ -67,6 +67,20 @@ against the scans.
 workflows, not pure character recognition. It is one school and English handwriting only. Korean
 handwriting and photographs were not tested.
 
+## 3a. Upstage comparison (November 2026)
+
+localEd's own file reader and local Qwen model were compared with Upstage Document Parse, the Upstage
+OCR model and Solar on document questions, student-record drafts, assessment-plan forms and handwriting.
+Only approved files were sent: consented work from graduated students and files without student data.
+[The evaluation report](../case-study/upstage-evaluation.md) gives the setups, numbers and limits.
+
+| Measure | Result |
+|---|---|
+| Document questions (2 documents, 24 questions) | 19 to 23 correct across setups; localEd through Chat 20.5 |
+| Student-record drafts, second blind round (10 students, one rater) | local reader + Qwen 3.7 / 5; Upstage + Solar 3.5 / 5 |
+| Slide decks read by the improved local reader | 24,492 → 61,905 characters (Upstage: 152,918) |
+| Cloud cost | about $5 on the first day; later tests under $1 |
+
 ## 4. Software quality checks
 
 | Check | Result | Scope |

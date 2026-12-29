@@ -9,6 +9,7 @@ Teachers already have enough apps and websites to manage. localEd uses a familia
 | Explore | |
 |---|---|
 | **Case study** | [Read the case study](case-study/case-study.md) · [PDF](case-study/case-study.pdf) |
+| **Upstage evaluation** | [Read the evaluation report](case-study/upstage-evaluation.md) · [PDF](case-study/upstage-evaluation.pdf) |
 | **Architecture** | [See the system](docs/architecture.svg) |
 | **Evidence and limits** | [See what was measured](docs/evidence.md) |
 | **Runnable demo** | [Try the rubric workflow](demo/README.md) |
